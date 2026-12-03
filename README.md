@@ -22,78 +22,22 @@ Region-aware banking and supplementary financial-domain rule sets for Hong Kong 
 | [sg/other.yaml](rules/sg/other.yaml) | [sg/other.list](rules/sg/other.list) | 8 |
 | [uk/main.yaml](rules/uk/main.yaml) | [uk/main.list](rules/uk/main.list) | 3 |
 | [ch/main.yaml](rules/ch/main.yaml) | [ch/main.list](rules/ch/main.list) | 1 |
-| [All-in-One](rules/all/main.yaml) | [All-in-One text](rules/all/main.list) | 131 |
+| [All-in-One regional bundle](rules/all/main.yaml) | — | 6 independent providers |
+| [Optional flat provider](rules/all/merged.yaml) | [Flat text](rules/all/merged.list) | 131 |
 
-The [All-in-One provider](rules/all/README.md) is the automatically generated union of every included regional main and other rule. It matches destinations, not their region-specific policies. Use it when all financial traffic is assigned to one policy group:
+## All-in-One import
 
-```yaml
-rule-providers:
-  AllFinancial:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/all/main.yaml
-    path: ./ruleset/AllFinancial.yaml
-    interval: 86400
-rules:
-  - RULE-SET,AllFinancial,Financial
+**[Download the regional All-in-One YAML](rules/all/main.yaml)** — a single configuration fragment containing six independent providers and their regional `RULE-SET` mappings. Each provider retains its own subscription URL and 24-hour refresh interval.
+
+Merge its `rule-providers` and `rules` sections into your existing Mihomo configuration. The bundle is not a complete proxy profile, and cannot be used as the URL of a single classical rule-provider. Map the four default policy names to existing groups; preserve existing configuration and rule priority. For a safer file-based merge, see [the import guide](rules/all/README.md) and [scripts/merge.py](scripts/merge.py).
+
+Raw configuration fragment:
+
+```text
+https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/all/main.yaml
 ```
 
-For geographic routing, use individual providers instead. Define the policy groups first. The following example subscribes to all regional providers while preserving their distinct policies; do not also place the All-in-One rule ahead of these rules.
-
-```yaml
-rule-providers:
-  HKBank:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/hk/main.yaml
-    path: ./ruleset/HKBank.yaml
-    interval: 86400
-  HKOther:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/hk/other.yaml
-    path: ./ruleset/HKOther.yaml
-    interval: 86400
-  SGBank:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/sg/main.yaml
-    path: ./ruleset/SGBank.yaml
-    interval: 86400
-  SGOther:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/sg/other.yaml
-    path: ./ruleset/SGOther.yaml
-    interval: 86400
-  UKBank:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/uk/main.yaml
-    path: ./ruleset/UKBank.yaml
-    interval: 86400
-  CHBank:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/ch/main.yaml
-    path: ./ruleset/CHBank.yaml
-    interval: 86400
-rules:
-  - RULE-SET,HKOther,Hong Kong Banking
-  - RULE-SET,HKBank,Hong Kong Banking
-  - RULE-SET,SGOther,Singapore Banking
-  - RULE-SET,SGBank,Singapore Banking
-  - RULE-SET,UKBank,UK Banking
-  - RULE-SET,CHBank,Swiss Banking
-  # Add other service and catch-all rules below.
-```
+The former flat all-domain provider is available at [merged.yaml](rules/all/merged.yaml) and [merged.list](rules/all/merged.list) for clients that intentionally use one financial policy group. Existing regional URLs remain unchanged. The former `all/main.yaml` flat-provider URL must be migrated to `all/merged.yaml` if used as a classical rule-provider.
 
 The source database is [data/domains.csv](data/domains.csv); [scripts/build.py](scripts/build.py) generates all outputs. CI verifies deterministic generation.
 

@@ -46,11 +46,45 @@ def outputs(rows):
     active = [r for r in rows if r['status']=='included']
     specs = [(f'rules/{region.lower()}/main', [r for r in active if r['region']==region and r['category']=='main']) for region in ('HK','SG','UK','CH')]
     specs += [(f'rules/{region.lower()}/other', [r for r in active if r['region']==region and r['category']=='other']) for region in ('HK','SG')]
-    specs.append(('rules/all/main', active))
+    specs.append(('rules/all/merged', active))
     for stem, selected in specs:
         entries = sorted(set(f'{r["match"]},{r["domain"]}' for r in selected))
         yield ROOT / f'{stem}.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)
         yield ROOT / f'{stem}.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in entries)
+
+    yield ROOT / 'rules/all/main.yaml', bundle()
+    # Legacy text endpoint: remains the merged single-policy provider.
+    merged = sorted(set(f'{r["match"]},{r["domain"]}' for r in active))
+    yield ROOT / 'rules/all/main.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in merged)
+
+def bundle():
+    specs = [
+        ('HKOther', 'hk/other', 'Hong Kong Banking'),
+        ('HKBank', 'hk/main', 'Hong Kong Banking'),
+        ('SGOther', 'sg/other', 'Singapore Banking'),
+        ('SGBank', 'sg/main', 'Singapore Banking'),
+        ('UKBank', 'uk/main', 'UK Banking'),
+        ('CHBank', 'ch/main', 'Swiss Banking'),
+    ]
+    base = 'https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/'
+    lines = [
+        '# Generated regional configuration fragment. Do not edit by hand.',
+        '# Merge into an existing Mihomo config; define or map the policy groups first.',
+        'rule-providers:',
+    ]
+    for key, stem, _ in specs:
+        lines.extend([
+            f'  {key}:',
+            '    type: http',
+            '    behavior: classical',
+            '    format: yaml',
+            f'    url: {base}rules/{stem}.yaml',
+            f'    path: ./ruleset/bank-domain-rules/{key}.yaml',
+            '    interval: 86400',
+        ])
+    lines.append('rules:')
+    lines.extend(f'  - RULE-SET,{key},{policy}' for key, _, policy in specs)
+    return '\n'.join(lines)+'\n'
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
