@@ -1,8 +1,10 @@
 # Generated from data/domains.csv.
+DOMAIN-SUFFIX,airstarbank.com
 DOMAIN-SUFFIX,antbank.hk
 DOMAIN-SUFFIX,asia.ccb.com
 DOMAIN-SUFFIX,bank.za.group
 DOMAIN-SUFFIX,bankofshanghai.com.hk
+DOMAIN-SUFFIX,boccc.com.hk
 DOMAIN-SUFFIX,bochk.com
 DOMAIN-SUFFIX,bodintl.com
 DOMAIN-SUFFIX,chbank.com
@@ -16,6 +18,7 @@ DOMAIN-SUFFIX,elebank.com
 DOMAIN-SUFFIX,fubonbank.com.hk
 DOMAIN-SUFFIX,fusionbank.com
 DOMAIN-SUFFIX,hangseng.com
+DOMAIN-SUFFIX,hk.abchina.com
 DOMAIN-SUFFIX,hk.bankcomm.com
 DOMAIN-SUFFIX,hk.cmbchina.com
 DOMAIN-SUFFIX,hk.dbs.com
@@ -28,9 +31,12 @@ DOMAIN-SUFFIX,livibank.com
 DOMAIN-SUFFIX,mox.com
 DOMAIN-SUFFIX,ncb.com.hk
 DOMAIN-SUFFIX,ocbc.com.hk
+DOMAIN-SUFFIX,paob.com.hk
 DOMAIN-SUFFIX,pingandb.com
 DOMAIN-SUFFIX,publicbank.com.hk
 DOMAIN-SUFFIX,shacombank.com.hk
 DOMAIN-SUFFIX,standardchartered.com.hk
 DOMAIN-SUFFIX,taisangbank.com.hk
+DOMAIN-SUFFIX,tybhk.com.hk
+DOMAIN-SUFFIX,uob.com.hk
 DOMAIN-SUFFIX,welab.bank

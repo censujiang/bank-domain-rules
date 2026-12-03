@@ -2,7 +2,7 @@
 
 Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG), maintained for Mihomo / Clash-compatible clients.
 
-**Status: initial research snapshot (2026-12-03).** The included lists contain 35 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
+**Status: initial research snapshot (2026-12-03).** The included lists contain 41 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
 
 ## Scope
 
@@ -16,10 +16,12 @@ Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG
 
 | File | Format |
 | --- | --- |
-| `rules/HongKongBank.yaml` | Mihomo classical YAML provider |
-| `rules/SingaporeBank.yaml` | Mihomo classical YAML provider |
-| `rules/HongKongBank.list` | Plain text classical rules |
-| `rules/SingaporeBank.list` | Plain text classical rules |
+| `rules/hk/main.yaml` | Mihomo classical YAML provider |
+| `rules/sg/main.yaml` | Mihomo classical YAML provider |
+| `rules/hk/main.list` | Plain text classical rules |
+| `rules/sg/main.list` | Plain text classical rules |
+| `rules/hk/README.md` | Hong Kong scope and coverage notes |
+| `rules/sg/README.md` | Singapore scope and coverage notes |
 | `data/domains.csv` | Auditable source records, including unresolved candidates and shared domains |
 | `scripts/build.py` | Deterministic generator and overlap checks |
 | `.github/workflows/validate.yml` | CI for generated rules and source consistency |
@@ -34,14 +36,14 @@ rule-providers:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/HongKongBank.yaml
+    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/hk/main.yaml
     path: ./ruleset/HongKongBank.yaml
     interval: 86400
   SingaporeBank:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/SingaporeBank.yaml
+    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/sg/main.yaml
     path: ./ruleset/SingaporeBank.yaml
     interval: 86400
 rules:

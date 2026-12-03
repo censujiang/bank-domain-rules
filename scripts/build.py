@@ -34,10 +34,11 @@ def load():
     return rows
 
 def outputs(rows):
-    for region,name in [('HK','HongKongBank'),('SG','SingaporeBank')]:
+    for region in ('HK', 'SG'):
+        name = region.lower()
         entries = sorted(f'{r["match"]},{r["domain"]}' for r in rows if r['region']==region and r['status']=='included')
-        yield ROOT / f'rules/{name}.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)
-        yield ROOT / f'rules/{name}.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in entries)
+        yield ROOT / f'rules/{name}/main.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)
+        yield ROOT / f'rules/{name}/main.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in entries)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
@@ -46,6 +47,7 @@ def main():
         if args.check:
             assert path.is_file() and path.read_text(encoding='utf-8')==content, f'Stale generated file: {path}'
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding='utf-8')
     print(dict(sorted(Counter((r['region'],r['status']) for r in rows).items())))
 
