@@ -2,7 +2,7 @@
 
 Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG), maintained for Mihomo / Clash-compatible clients.
 
-**Status: initial research snapshot (2026-12-03).** The included lists contain 60 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
+**Status: initial research snapshot (2026-12-03).** The included lists contain 63 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
 
 ## Scope
 

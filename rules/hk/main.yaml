@@ -36,6 +36,7 @@ payload:
   - DOMAIN-SUFFIX,hk.dbs.com
   - DOMAIN-SUFFIX,hk.dongguanbank.cn
   - DOMAIN-SUFFIX,hk.statebank
+  - DOMAIN-SUFFIX,hkbea-cyberbanking.com
   - DOMAIN-SUFFIX,hkbea.com
   - DOMAIN-SUFFIX,hkbig5.cmbc.com.cn
   - DOMAIN-SUFFIX,hkg.cebbank.com
@@ -44,11 +45,13 @@ payload:
   - DOMAIN-SUFFIX,icbcasia.com
   - DOMAIN-SUFFIX,icicibank.hk
   - DOMAIN-SUFFIX,jsafrasarasin.hk
+  - DOMAIN-SUFFIX,livi.com
   - DOMAIN-SUFFIX,livibank.com
   - DOMAIN-SUFFIX,maybank.com.hk
   - DOMAIN-SUFFIX,mox.com
   - DOMAIN-SUFFIX,ncb.com.hk
   - DOMAIN-SUFFIX,ocbc.com.hk
+  - DOMAIN-SUFFIX,ocbccr.com.hk
   - DOMAIN-SUFFIX,paob.com.hk
   - DOMAIN-SUFFIX,pingandb.com
   - DOMAIN-SUFFIX,publicbank.com.hk

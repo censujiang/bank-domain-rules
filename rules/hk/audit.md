@@ -119,3 +119,32 @@ The public HKMA register was inspected; its downloadable XLS could not be retrie
 - All database rows: 222
 
 See [database](../../data/domains.csv) for per-domain source and notes.
+
+## Supplemental public WHOIS index review (2026-12-03)
+
+Sources: [Whisper BEA reverse index](https://canon.whisper.security/org/the-bank-of-east-asia), [IPAddress.com](https://www.ipaddress.com/), [CuteStat](https://ocbccr.com.hk.cutestat.com/), [ScamAdviser historical livi record](https://www.scamadviser.com/check-website/livi.com), [Whois.com BEA registration](https://www.whois.com/whois/hkbea.com), [SGPBusiness BEA Singapore reverse index](https://www.sgpbusiness.com/company/The-Bank-Of-East-Asia-Limited/domains). Direct Whois.com requests for several candidate domains returned access errors; no full RDAP registry response was obtained. Public indexes are partial snapshots, not complete reverse WHOIS or guarantees of current ownership. No personal registrant contact details or raw records are reproduced.
+
+| Domain | Disposition |
+| --- | --- |
+| `hkbea-cyberbanking.com` | included |
+| `ocbccr.com.hk` | included |
+| `livi.com` | included |
+| `hkbea.biz` | candidate |
+| `eastasiacyberbanking.com` | candidate |
+| `hkbeacyberbanking.com` | candidate |
+| `kidmaster.com` | candidate |
+| `supremegold.com` | candidate |
+| `hkbea.info` | candidate |
+| `hkbea.org` | candidate |
+| `hkbea.co.uk` | ambiguous |
+| `hkbea-cyberbanking.co.uk` | ambiguous |
+| `hkbea.uk` | ambiguous |
+| `beawarrants.com.hk` | candidate |
+| `moxbank.com` | candidate |
+| `ocbcwhhk.com` | candidate |
+| `zabank.com.hk` | candidate |
+| `payme.hsbc` | candidate |
+
+BEA's Singapore registrations hkbea.sg and hkbea.com.sg were discovered separately and are not HK rules. The SG dataset is unchanged in this commit. Moxbank.com redirect and OCBC's post-dispute registrar update are insufficient to establish ownership. The public reverse index for BOCHK returned a life-insurance domain, excluded from the banking scope. No evidence was found to promote zaticdn.com or bochkonline.com on this pass.
+
+Updated totals: HK included 63 (previous 60), HK candidates 56, HK ambiguous 55, SG included 31, database 236 records. These totals supersede the earlier snapshot above.
