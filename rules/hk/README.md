@@ -19,19 +19,17 @@ Research snapshot: 2026-12-03.
 
 | Status | Records |
 | --- | ---: |
-| Included rules | 41 |
-| Pending candidates | 33 |
-| Region-ambiguous records | 5 |
+| Included rules | 60 |
+| Pending candidates | 48 |
+| Region-ambiguous records | 52 |
 
 Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from both exports. Counts represent domain rules, not institutions.
 
 ## Hong Kong coverage notes
 
-All eight digital-bank brands have a primary regional namespace in the current export. This is not equivalent to full mobile banking coverage. The latest review adds ABC Hong Kong, BOCHK credit-card infrastructure, Tai Yau Bank, UOB Hong Kong and the Airstar/PAOBank legacy namespaces. Some legacy domains may no longer be in active use.
+All eight digital-bank brands have a primary regional namespace in the export. The 2026-12-03 expansion uses the HKMA complaint-contact directory updated 2026-12-01, the public register, official bank sites and additional community rule sets. Regional email-only evidence and global websites remain outside the export unless independently supported. Historical ownership is not present ownership: OCBC's old domain ocbcwhhk.com is excluded pending confirmation of transfer completion and legitimate use following WIPO case D2026-1448.
 
-The HKMA register includes many international and wholesale institutions. A Hong Kong branch does not prove that the bank has a distinct Hong Kong hostname. Shared sites such as Standard Chartered's global site and CNCBI's shared i-banking host require separate review; URL paths cannot be matched with domain rules. Bank of India and State Bank of India regional hostnames are pending verification. Other missing regional endpoints remain research targets. No exhaustive per-bank WHOIS/RDAP or mobile-app traffic audit has been completed.
-
-Additional reference: [HKIRC banking domain article](https://www.hkirc.hk/sc/news-insights/hkblog/hk_bank/).
+See [research audit](audit.md) for sources, changes and limitations. This is not an exhaustive registry WHOIS reverse search or complete bank-app endpoint inventory.
 
 ## Sources and maintenance
 

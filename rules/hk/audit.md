@@ -1,0 +1,121 @@
+# Hong Kong coverage audit — 2026-12-03
+
+## Sources reviewed
+
+- [HKMA public register](https://vpr.hkma.gov.hk/eng/regulatory-resources/registers/register-of-ais-and-lros/) (last updated 2026-11-19; mixed authorization categories)
+- [HKMA complaint-contact directory](https://www.hkma.gov.hk/media/eng/doc/other-information/Banks_contact_persons.pdf) (2026-12-01; selected website and contact-domain entries reviewed)
+- [HKMA Payment Connect](https://www.hkma.gov.hk/eng/smart-consumers/payment-connect/)
+- [HKIRC WHOIS terms](https://www.hkirc.hk/en/whois/) (bulk automated collection restricted; no bypass attempted)
+- [WIPO decision D2026-1448](https://www.wipo.int/amc/en/domains/decisions/pdf/2026/d2026-1448.pdf)
+- [Accademia](https://github.com/Accademia/Additional_Rule_For_Clash/blob/main/Bank/BankHK.yaml)
+- [HenryChiao](https://github.com/HenryChiao/the_clash_ruleset/blob/main/The_Location_rule-set/Bank_rule-set/bank-hk.list)
+- [specialmenfo](https://github.com/specialmenfo/Surge/blob/master/Personal/Sgmodule/List/HongKongBank.list)
+- [realseanch](https://github.com/realseanch/seanrocket/blob/cc96a7ae5782118e0ff12eaea76e42efd35daafd/list/HKbank.list)
+- [KujouYuko](https://github.com/KujouYuko/ClashRules/blob/main/Clash/Rules/HKBank.list)
+- [gz4zzxc](https://github.com/gz4zzxc/rule/blob/main/Clash/rule/HongKongBank.list)
+
+## Changes
+
+| Bank | Domain | Disposition |
+| --- | --- | --- |
+| Bank of Communications Hong Kong branch | `bankcomm.com.hk` | included |
+| Bank of India Hong Kong | `bankofindia.com.hk` | included |
+| Bank of Montreal Hong Kong | `bmo.com.hk` | included |
+| Bank of Shanghai Hong Kong | `bosc-hk.com` | included |
+| Bank J. Safra Sarasin Hong Kong | `jsafrasarasin.hk` | included |
+| BNP Paribas Hong Kong | `bnpparibas.com.hk` | included |
+| CCB Hong Kong branch | `hk.ccb.com` | included |
+| China Everbright Bank Hong Kong | `hkg.cebbank.com` | included |
+| China Guangfa Bank Hong Kong | `cgbchina.hk.cn` | included |
+| China Minsheng Hong Kong | `hk.cmbc.com.cn` | included |
+| East West Bank Hong Kong | `eastwestbank.com.hk` | included |
+| Hua Nan Commercial Bank Hong Kong | `hncb.com.hk` | included |
+| ICICI Bank Hong Kong | `icicibank.hk` | included |
+| Maybank Hong Kong | `maybank.com.hk` | included |
+| State Bank of India Hong Kong (legacy) | `sbihongkong.com` | included |
+| Shanghai Commercial & Savings Bank Hong Kong | `scsb.com.hk` | included |
+| UCO Bank Hong Kong | `ucobankhongkong.com` | included |
+| Yuanta Commercial Bank Hong Kong | `ebank.yuantabank.com.hk` | included |
+| State Bank of India Hong Kong | `hk.statebank` | included |
+| Allied Banking Corporation Hong Kong | `abchkl.com.hk` | candidate |
+| BDO Unibank Hong Kong | `bdoub.com.hk` | candidate |
+| Chang Hwa Commercial Bank Hong Kong | `chb.com.hk` | candidate |
+| China Everbright Bank Hong Kong | `cebbank.com.hk` | candidate |
+| China Guangfa Bank Hong Kong | `cgbchina.com.hk` | candidate |
+| Hong Leong Bank Hong Kong | `hlb.com.hk` | candidate |
+| National Bank of Pakistan Hong Kong | `nbp.hk` | candidate |
+| Bank Negara Indonesia Hong Kong | `bnihk.com` | candidate |
+| Taishin International Bank Hong Kong | `taishinbank.com.hk` | candidate |
+| Sumitomo Mitsui Banking Corporation Hong Kong | `hk.smbc.co.jp` | candidate |
+| CA Indosuez Hong Kong | `ca-indosuez.hk` | candidate |
+| Habib Bank Zurich Hong Kong | `hbzfinancelimited.com` | candidate |
+| Cathay United Bank Hong Kong | `hk.cathaybk.com` | candidate |
+| ZA Bank | `cdn.zaticdn.com` | candidate |
+| BOCHK | `boccreditcard.com.hk` | candidate |
+| BOCHK | `bocservices.com.hk` | candidate |
+| ICBC Hong Kong | `icbc.com.hk` | candidate |
+| ZA Bank | `zabank.com.hk` | candidate |
+| OCBC Hong Kong (former domain) | `ocbcwhhk.com` | candidate |
+| Mox Bank | `moxbank.com` | candidate |
+| ZA Bank | `za.group` | candidate |
+| Bank of India | `istarconnect.bankofindia.bank.in` | ambiguous |
+| Cathay United Bank | `www.cathaybk.com.tw` | ambiguous |
+| First Commercial Bank | `ebank.firstbank.com.tw` | ambiguous |
+| E.SUN Bank | `www.esunbank.com` | ambiguous |
+| First Abu Dhabi Bank | `www.bankfab.com` | ambiguous |
+| Philippine National Bank | `www.pnb.com.ph` | ambiguous |
+| Taiwan Shin Kong Commercial Bank | `www.skbank.com.tw` | ambiguous |
+| Deutsche Bank | `www.db.com` | ambiguous |
+| Kookmin Bank | `global.kbstar.com` | ambiguous |
+| Habib Bank Zurich | `habibbank.com` | ambiguous |
+| CIMB Bank | `www.cimb.com` | ambiguous |
+| O-Bank | `www.o-bank.com` | ambiguous |
+| Bank of Taiwan | `www.bot.com.tw` | ambiguous |
+| Bank SinoPac | `www.banksinopac.com.tw` | ambiguous |
+| BNY | `www.bny.com` | ambiguous |
+| Scotiabank | `www.scotiabank.com` | ambiguous |
+| Bank of America | `www.bankofamerica.com` | ambiguous |
+| Julius Baer | `www.juliusbaer.com` | ambiguous |
+| LGT | `www.lgt.com` | ambiguous |
+| UBS | `www.ubs.com` | ambiguous |
+| UBP | `www.ubp.com` | ambiguous |
+| Wells Fargo | `www.wellsfargo.com` | ambiguous |
+| TD Bank | `www.td.com` | ambiguous |
+| State Street | `www.statestreet.com` | ambiguous |
+| Mizuho | `www.mizuhobank.com` | ambiguous |
+| Natixis | `www.natixis.com` | ambiguous |
+| Mashreq Bank | `www.mashreq.com` | ambiguous |
+| NongHyup Bank | `banking.nonghyup.com` | ambiguous |
+| Rabobank | `www.rabobank.com` | ambiguous |
+| Commonwealth Bank | `www.commbank.com.au` | ambiguous |
+| Societe Generale | `www.sgcib.com` | ambiguous |
+| SEB | `www.seb.se` | ambiguous |
+| Erste Group | `www.erstegroup.com` | ambiguous |
+| Euroclear Bank | `www.euroclear.com` | ambiguous |
+| EFG Bank | `www.efgbank.com` | ambiguous |
+| DZ Bank | `www.dzbank.de` | ambiguous |
+| China Bohai Bank | `www.cbhb.com.cn` | ambiguous |
+| Chugoku Bank | `www.chugin.co.jp` | ambiguous |
+| BBVA | `www.bbva.com` | ambiguous |
+| Bangkok Bank | `www.bangkokbank.com` | ambiguous |
+| Pictet | `www.pictet.com` | ambiguous |
+| ING | `www.ing.com` | ambiguous |
+| Intesa Sanpaolo | `www.group.intesasanpaolo.com` | ambiguous |
+| Shiga Bank | `www.shigagin.com` | ambiguous |
+| Hong Leong Bank | `www.hlb.com.my` | ambiguous |
+| SPDB | `www.spdb.com.cn` | ambiguous |
+| BDO Unibank | `www.bdo.com.ph` | ambiguous |
+
+## Verification limitations
+
+The public HKMA register was inspected; its downloadable XLS could not be retrieved in this session. This audit is not a complete institution-by-institution reconciliation. The regulator's contact directory establishes published websites/contact namespaces, not necessarily domain registration ownership or live app endpoints. Direct public WHOIS pages for bochkonline.com, zaticdn.com and moxbank.com could not be fetched. No bulk reverse WHOIS was completed. Many international/wholesale banks have only global web hosts; those should not be routed solely based on local branch presence. Community references are discovery evidence, not authoritative ownership evidence. Generic shared CDNs, analytics, wallets, nonbank brokers and broad group domains remain excluded. Verify remaining candidates using lawful public registration sources and bank-published links before promotion. No active probing of banking endpoints or authenticated app traffic was conducted.
+
+## Totals
+
+- HK included: 60 (previous 41)
+- HK candidates: 48
+- HK region-ambiguous: 52
+- SG included: 31 (unchanged)
+- All database rows: 222
+
+See [database](../../data/domains.csv) for per-domain source and notes.

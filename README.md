@@ -2,7 +2,7 @@
 
 Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG), maintained for Mihomo / Clash-compatible clients.
 
-**Status: initial research snapshot (2026-12-03).** The included lists contain 41 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
+**Status: initial research snapshot (2026-12-03).** The included lists contain 60 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
 
 ## Scope
 
@@ -65,6 +65,9 @@ The CSV is the source of truth. Each record has a region, bank, rule type, hostn
 Evidence types distinguish official sources, official links, third-party WHOIS indexes, community discoveries and shared services. A WHOIS index is not a direct registry lookup. Domain registration alone is not proof of current service usage. A valid TLS certificate or DNS resolution alone is not proof of bank ownership. Some official sites use the same hostname for multiple regions (e.g. `sc.com/hk` and `sc.com/sg`); Mihomo domain rules cannot distinguish URL paths. Shared hosts such as `ideal.dbs.com` and `velocity.ocbc.com` remain unresolved rather than being assigned arbitrarily.
 
 ### Primary sources
+
+- [HKMA bank complaint-contact directory (2026-12-01)](https://www.hkma.gov.hk/media/eng/doc/other-information/Banks_contact_persons.pdf)
+- [HK research audit](rules/hk/audit.md)
 
 - [HKMA register of authorized institutions](https://vpr.hkma.gov.hk/eng/regulatory-resources/registers/register-of-ais-and-lros/)
 - [HKMA Payment Connect bank-provided website links](https://www.hkma.gov.hk/eng/smart-consumers/payment-connect/)
