@@ -1,0 +1,11 @@
+# Generated from data/domains.csv. Do not edit by hand.
+# Mihomo rule-provider: behavior: classical, format: yaml
+payload:
+  - DOMAIN,sg.skyee360.com
+  - DOMAIN-SUFFIX,dash.com.sg
+  - DOMAIN-SUFFIX,liquidgroup.sg
+  - DOMAIN-SUFFIX,nets.com.sg
+  - DOMAIN-SUFFIX,sgebiz.com
+  - DOMAIN-SUFFIX,simplygo.com.sg
+  - DOMAIN-SUFFIX,singlife.com
+  - DOMAIN-SUFFIX,starryblu.com

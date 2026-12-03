@@ -6,7 +6,10 @@ payload:
   - DOMAIN,ebank.yuantabank.com.hk
   - DOMAIN,hk.ccb.com
   - DOMAIN,hongkong.ca-indosuez.com
+  - DOMAIN,ibanking.cncbinternational.com
   - DOMAIN,ww2.hkbea-cyberbanking.com
+  - DOMAIN,www-orig.cncbinternational.com
+  - DOMAIN,www.cncbinternational.com
   - DOMAIN,www.zabank.com
   - DOMAIN-SUFFIX,abchkl.com.hk
   - DOMAIN-SUFFIX,airstarbank.com
@@ -70,4 +73,3 @@ payload:
   - DOMAIN-SUFFIX,ucobankhongkong.com
   - DOMAIN-SUFFIX,uob.com.hk
   - DOMAIN-SUFFIX,welab.bank
-  - DOMAIN-SUFFIX,zainvest.group

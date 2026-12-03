@@ -19,7 +19,9 @@ def load():
         keys.add(key)
         assert HOST.fullmatch(r['domain']), f'Invalid host: {key}'
         assert r['match'] in ('DOMAIN', 'DOMAIN-SUFFIX')
-        assert r['region'] in ('HK', 'SG', 'UK', 'SHARED')
+        assert r['region'] in ('HK', 'SG', 'UK', 'CH', 'SHARED')
+        assert r['category'] in ('main', 'other')
+        assert r['category'] != 'other' or r['region'] in ('HK', 'SG')
         assert r['status'] in ('included', 'candidate', 'ambiguous')
         assert r['source'].startswith('https://') and r['reviewed'] and r['bank']
         assert r['region'] != 'SHARED' or r['status'] != 'included'
@@ -27,18 +29,28 @@ def load():
     def overlaps(a, b):
         x,y = a['domain'],b['domain']
         return x==y or (a['match']=='DOMAIN-SUFFIX' and y.endswith('.'+x)) or (b['match']=='DOMAIN-SUFFIX' and x.endswith('.'+y))
-    for a in active:
-        for b in active:
-            if a is not b and overlaps(a,b):
+    def allowed(a,b):
+        # A bank's exact wallet host may appear in its own region's other
+        # rules while the parent banking suffix is in main.
+        return (a['region']==b['region'] and a['domain']!=b['domain']
+                and a['category']=='main' and a['match']=='DOMAIN-SUFFIX'
+                and b['category']=='other' and b['match']=='DOMAIN'
+                and b['domain'].endswith('.'+a['domain']))
+    for i,a in enumerate(active):
+        for b in active[i+1:]:
+            if overlaps(a,b) and not (allowed(a,b) or allowed(b,a)):
                 raise ValueError(f'Overlapping active rules: {a["region"]}:{a["domain"]} / {b["region"]}:{b["domain"]}')
     return rows
 
 def outputs(rows):
-    for region in ('HK', 'SG', 'UK'):
-        name = region.lower()
-        entries = sorted(f'{r["match"]},{r["domain"]}' for r in rows if r['region']==region and r['status']=='included')
-        yield ROOT / f'rules/{name}/main.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)
-        yield ROOT / f'rules/{name}/main.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in entries)
+    active = [r for r in rows if r['status']=='included']
+    specs = [(f'rules/{region.lower()}/main', [r for r in active if r['region']==region and r['category']=='main']) for region in ('HK','SG','UK','CH')]
+    specs += [(f'rules/{region.lower()}/other', [r for r in active if r['region']==region and r['category']=='other']) for region in ('HK','SG')]
+    specs.append(('rules/all/main', active))
+    for stem, selected in specs:
+        entries = sorted(set(f'{r["match"]},{r["domain"]}' for r in selected))
+        yield ROOT / f'{stem}.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)
+        yield ROOT / f'{stem}.list', '# Generated from data/domains.csv.\n'+''.join(e+'\n' for e in entries)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()

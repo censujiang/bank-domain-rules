@@ -6,6 +6,9 @@ Domain-only banking rules for Hong Kong.
 
 - [main.yaml](main.yaml) — Mihomo / Clash classical YAML provider
 - [main.list](main.list) — plain-text classical rules
+- [other.yaml](other.yaml) — supplemental financial and payment rules
+- [other.list](other.list) — supplemental text rules
+- [All-in-One](../all/README.md) — all regional rules
 
 Raw YAML URL:
 
@@ -19,11 +22,12 @@ Research snapshot: 2026-12-03.
 
 | Status | Records |
 | --- | ---: |
-| Included rules | 70 |
-| Pending candidates | 51 |
-| Region-ambiguous records | 54 |
+| Main banking rules | 72 |
+| Supplemental other rules | 13 |
+| Pending candidates | 53 |
+| Region-ambiguous records | 55 |
 
-Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from both exports. Counts represent domain rules, not institutions.
+Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from active exports. Counts represent domain rules, not institutions.
 
 ## Hong Kong coverage notes
 
@@ -38,3 +42,11 @@ A supplemental public registrant-index review adds three banking namespaces and 
 - [Project scope, verification policy and usage](../../README.md)
 
 Modify the CSV and run `python3 scripts/build.py` from the repository root; do not edit generated rule files directly. This project does not guarantee complete domain coverage, ownership, or availability. Use trusted connections and independently verify banking destinations.
+
+## Supplementary financial services
+
+`other` contains 13 included rules. Main and other may be subscribed separately or assigned the same regional policy. Shared global service domains are not forced into a region. See [payment coverage audit](../../data/finance-coverage.md). Public documentation confirms service websites, not all mobile API hosts.
+
+## Retail banking application coverage
+
+HSBC HK and Reward+ use the HSBC HK namespace; BoC Pay+ uses the already included BOCHK domain, while PayMe has an exact supplemental rule. CNCBI inMotion now has exact HK-preferred website and i-banking host entries. The wider CNCBI suffix remains unresolved because branches share the site. CCB Asia, NCB, BOCHK, ZA, EleBank, WeLab, Ant Bank and Ping An Digital Bank retain their existing main coverage. No app sessions or transactions were tested.

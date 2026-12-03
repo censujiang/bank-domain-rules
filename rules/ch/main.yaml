@@ -1,0 +1,4 @@
+# Generated from data/domains.csv. Do not edit by hand.
+# Mihomo rule-provider: behavior: classical, format: yaml
+payload:
+  - DOMAIN-SUFFIX,dukascopy.bank
