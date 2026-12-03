@@ -1,8 +1,10 @@
 # Generated from data/domains.csv. Do not edit by hand.
 # Mihomo rule-provider: behavior: classical, format: yaml
 payload:
+  - DOMAIN,ebanking2.ca-indosuez.sg
   - DOMAIN,ibank.standardchartered.com.sg
   - DOMAIN,internet.ocbc.com
+  - DOMAIN,singapore.ca-indosuez.com
   - DOMAIN-SUFFIX,anext.com.sg
   - DOMAIN-SUFFIX,cimb.com.sg
   - DOMAIN-SUFFIX,cimbclicks.com.sg
@@ -12,6 +14,7 @@ payload:
   - DOMAIN-SUFFIX,dbsdigibank.sg
   - DOMAIN-SUFFIX,glbank.com
   - DOMAIN-SUFFIX,gxs.com.sg
+  - DOMAIN-SUFFIX,hkbea.com.sg
   - DOMAIN-SUFFIX,hsbc.com.sg
   - DOMAIN-SUFFIX,icbc.com.sg
   - DOMAIN-SUFFIX,maribank.com.sg

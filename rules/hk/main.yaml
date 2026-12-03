@@ -1,8 +1,14 @@
 # Generated from data/domains.csv. Do not edit by hand.
 # Mihomo rule-provider: behavior: classical, format: yaml
 payload:
+  - DOMAIN,alicdn.zaticdn.com
+  - DOMAIN,cdn.zaticdn.com
   - DOMAIN,ebank.yuantabank.com.hk
   - DOMAIN,hk.ccb.com
+  - DOMAIN,hongkong.ca-indosuez.com
+  - DOMAIN,ww2.hkbea-cyberbanking.com
+  - DOMAIN,www.zabank.com
+  - DOMAIN-SUFFIX,abchkl.com.hk
   - DOMAIN-SUFFIX,airstarbank.com
   - DOMAIN-SUFFIX,antbank.hk
   - DOMAIN-SUFFIX,asia.ccb.com
@@ -16,6 +22,7 @@ payload:
   - DOMAIN-SUFFIX,bochk.com
   - DOMAIN-SUFFIX,bodintl.com
   - DOMAIN-SUFFIX,bosc-hk.com
+  - DOMAIN-SUFFIX,ca-indosuez.hk
   - DOMAIN-SUFFIX,cgbchina.hk.cn
   - DOMAIN-SUFFIX,chbank.com
   - DOMAIN-SUFFIX,chiyubank.com
@@ -36,7 +43,6 @@ payload:
   - DOMAIN-SUFFIX,hk.dbs.com
   - DOMAIN-SUFFIX,hk.dongguanbank.cn
   - DOMAIN-SUFFIX,hk.statebank
-  - DOMAIN-SUFFIX,hkbea-cyberbanking.com
   - DOMAIN-SUFFIX,hkbea.com
   - DOMAIN-SUFFIX,hkbig5.cmbc.com.cn
   - DOMAIN-SUFFIX,hkg.cebbank.com
@@ -64,3 +70,4 @@ payload:
   - DOMAIN-SUFFIX,ucobankhongkong.com
   - DOMAIN-SUFFIX,uob.com.hk
   - DOMAIN-SUFFIX,welab.bank
+  - DOMAIN-SUFFIX,zainvest.group

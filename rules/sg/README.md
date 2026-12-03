@@ -19,15 +19,15 @@ Research snapshot: 2026-12-03.
 
 | Status | Records |
 | --- | ---: |
-| Included rules | 31 |
-| Pending candidates | 18 |
+| Included rules | 34 |
+| Pending candidates | 19 |
 | Region-ambiguous records | 1 |
 
 Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from both exports. Counts represent domain rules, not institutions.
 
 ## Singapore coverage notes
 
-The initial export is unchanged by the directory reorganization. It includes regional domains for retail and digital banks and selected bank-registered Singapore domains identified by third-party WHOIS indexes. These indexes are not direct registry WHOIS checks. The complete MAS register and mobile app/API coverage remain to be audited.
+The export now includes the BEA Singapore website and the Indosuez Singapore website and online banking endpoint. It includes regional domains for retail and digital banks and selected bank-registered Singapore domains identified by third-party WHOIS indexes. These indexes are not direct registry WHOIS checks. The complete MAS register and mobile app/API coverage remain to be audited.
 
 ## Sources and maintenance
 

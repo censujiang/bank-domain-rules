@@ -1,12 +1,12 @@
 # Bank Domain Rules
 
-Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG), maintained for Mihomo / Clash-compatible clients.
+Region-aware, domain-only banking rule sets for Hong Kong (HK), Singapore (SG) and an initial United Kingdom (UK) extension, maintained for Mihomo / Clash-compatible clients.
 
-**Status: initial research snapshot (2026-12-03).** The included lists contain 63 HK and 31 SG domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
+**Status: initial research snapshot (2026-12-03).** The included lists contain 70 HK, 34 SG and 2 UK domain rules. These are not exhaustive directories of licensed banks or mobile banking endpoints. Registration and actual application traffic have not been independently verified for every entry.
 
 ## Scope
 
-- Licensed banks and banking-specific domains in Hong Kong and Singapore, including digital banks, retail and business banking.
+- Licensed banks and banking-specific domains in Hong Kong, Singapore and the initial UK extension, including digital banks, retail and business banking.
 - Prefer narrow, region-specific hostnames over global group domains. Include bank-branded regional namespaces and selected bank-registered regional domains with recorded evidence.
 - Exclude brokers, standalone wallets, exchanges, regulators, unrelated insurance, generic CDN/cloud/analytics/identity providers, IP ranges and process/user-agent rules.
 - Do not infer a region from server IP geolocation or a brand's headquarters alone.
@@ -22,13 +22,16 @@ Region-aware, domain-only banking rule sets for Hong Kong (HK) and Singapore (SG
 | `rules/sg/main.list` | Plain text classical rules |
 | `rules/hk/README.md` | Hong Kong scope and coverage notes |
 | `rules/sg/README.md` | Singapore scope and coverage notes |
+| `rules/uk/main.yaml` | UK Mihomo classical YAML provider |
+| `rules/uk/main.list` | UK plain text classical rules |
+| `rules/uk/README.md` | Initial UK coverage notes |
 | `data/domains.csv` | Auditable source records, including unresolved candidates and shared domains |
 | `scripts/build.py` | Deterministic generator and overlap checks |
 | `.github/workflows/validate.yml` | CI for generated rules and source consistency |
 
 ## Mihomo example
 
-Define `Hong Kong Banking` and `Singapore Banking` policy groups in your configuration first.
+Define `Hong Kong Banking`, `Singapore Banking` and `UK Banking` policy groups in your configuration first.
 
 ```yaml
 rule-providers:
@@ -46,7 +49,15 @@ rule-providers:
     url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/sg/main.yaml
     path: ./ruleset/SingaporeBank.yaml
     interval: 86400
+  UKBank:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/uk/main.yaml
+    path: ./ruleset/UKBank.yaml
+    interval: 86400
 rules:
+  - RULE-SET,UKBank,UK Banking
   - RULE-SET,HongKongBank,Hong Kong Banking
   - RULE-SET,SingaporeBank,Singapore Banking
   # Add your other service and catch-all rules below.

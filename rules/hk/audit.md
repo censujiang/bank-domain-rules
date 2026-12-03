@@ -148,3 +148,34 @@ Sources: [Whisper BEA reverse index](https://canon.whisper.security/org/the-bank
 BEA's Singapore registrations hkbea.sg and hkbea.com.sg were discovered separately and are not HK rules. The SG dataset is unchanged in this commit. Moxbank.com redirect and OCBC's post-dispute registrar update are insufficient to establish ownership. The public reverse index for BOCHK returned a life-insurance domain, excluded from the banking scope. No evidence was found to promote zaticdn.com or bochkonline.com on this pass.
 
 Updated totals: HK included 63 (previous 60), HK candidates 56, HK ambiguous 55, SG included 31, database 236 records. These totals supersede the earlier snapshot above.
+
+## Public website retrieval and regional reconciliation (2026-12-03)
+
+Public HTTPS retrieval was attempted for Hong Kong candidates; many root or www requests were unavailable in the web retrieval environment. This does not establish DNS failure, expiry, or lack of app usage. No credentials, transactions, or authenticated endpoints were tested. The global/ambiguous records were not exhaustively visited in this pass. UK BEA aliases are tracked in the UK region; UK Cyberbanking uses a subdomain of the formerly HK-classified parent, so that parent is no longer exported. Exact regional hosts avoid overlapping rules.
+
+| Region | Domain | Disposition | Note |
+| --- | --- | --- | --- |
+| UK | `hkbea.co.uk` | included | Official UK branch homepage successfully retrieved. |
+| UK | `hkbea-cyberbanking.co.uk` | candidate | Registrant index identifies BEA and UK namespace, but root and www retrieval failed; active regional service not verified. |
+| UK | `hkbea.uk` | candidate | Registrant index identifies BEA and UK namespace, but root and www retrieval failed; active regional service not verified. |
+| HK | `hkbea-cyberbanking.com` | ambiguous | Former broad HK rule removed: UK service is hosted under the same parent. Match verified regional hosts rather than the entire namespace. |
+| UK | `uk.hkbea-cyberbanking.com` | included | Public page title explicitly identifies UK Cyberbanking. |
+| HK | `ww2.hkbea-cyberbanking.com` | included | Historical HK banking hostname linked by indexed BEA website information; root request failed in this session. Exact hostname preserves HK routing without capturing UK host. Current app usage not verified. |
+| SG | `hkbea.com.sg` | included | Official BEA network directory explicitly identifies Singapore branch website; public root retrieved without readable body. |
+| SG | `hkbea.sg` | candidate | Singapore bank registration index; current website not confirmed. |
+| HK | `www.zabank.com` | included | Observed redirect to official HK bank site; exact host only. Independent registrant verification pending. |
+| HK | `cdn.zaticdn.com` | included | Official bank page explicitly loads images from this hostname; public root redirects to branded 404. Shared group asset host, limited to exact observed host; ownership not claimed. |
+| HK | `alicdn.zaticdn.com` | included | Official bank page explicitly loads navigation assets from this exact hostname; not a blanket CDN domain rule. |
+| HK | `zaticdn.com` | candidate | Root identifies a Shenzhen technology consulting company. Do not include broad suffix; selected exact bank-used asset hosts only. |
+| HK | `za.group` | ambiguous | Official group page contains banking, insurance, brokerage, mall and technology services. Keep bank.za.group and specific confirmed hosts instead. |
+| HK | `zainvest.group` | included | Public page identifies ZA Bank investment service, with account activation in ZA Bank app. Banking-integrated investment service, not an independent exchange. |
+| HK | `ca-indosuez.hk` | included | Public site redirects to Hong Kong official site, which links local online banking under ebanking2.ca-indosuez.hk. |
+| HK | `hongkong.ca-indosuez.com` | included | Official Hong Kong regional site; exact host. |
+| SG | `singapore.ca-indosuez.com` | included | Official bank site explicitly labels this as Singapore regional site. |
+| SG | `ebanking2.ca-indosuez.sg` | included | Official bank site explicitly labels this as Singapore account login endpoint. |
+| HK | `abchkl.com.hk` | included | Public page identifies Hong Kong institution and its services, corroborating regulator contact namespace. |
+| HK | `moxbank.com` | candidate | www redirect to mox.com observed, but bank states mox.com is sole official website and registrant remains undisclosed. Redirect alone does not establish bank ownership. |
+
+The following candidate roots/www hosts could not be retrieved: `hkbea.biz`, `hkbea.info`, `hkbea.org`, `eastasiacyberbanking.com`, `hkbeacyberbanking.com`, `kidmaster.com`, `supremegold.com`, `bea.com.hk`, `bochkonline.com`, `bochk.com.hk`, `bocpay.com.hk`, `boccreditcard.com.hk`, `bankofchina.com.hk`, `bocservices.com.hk`, `hangseng.com.hk`, `winglungbank.com`, `sc.com.hk`, `citi.com.hk`, `hk.hsbc.com`, `dahsing.com.hk`, `dsb.com.hk`, `fusionbank.com.hk`, `livi.hk`, `livi.io`, `bnihk.com`, `beawarrants.com.hk`, `bdoub.com.hk`, `hk.cathaybk.com`, `ccb.com.hk`, `chb.com.hk`, `cebbank.com.hk`, `cgbchina.com.hk`, `hbzfinancelimited.com`, `hlb.com.hk`, `icbc.com.hk`, `nbp.hk`, `ocbcwhhk.com`, `paobank.com`, `hk.smbc.co.jp`, `taishinbank.com.hk`, `hangsengbank.com.hk`, `zabank.hk`, `zafinsvc.com`, `zajourney.com`, `ares.locusin.com`, `vam-hk.cloud1.vv1865.com`, `payme.hsbc`, `zabank.com.hk`. This result is recorded in the CSV notes and is not a live DNS/WHOIS verification. The www.zabank.com redirect was observed; zabank.com remains a candidate for broad suffix matching. Some exact bank-used static hosts are included for routing completeness, without asserting exclusive ownership. See per-record sources in the CSV.
+
+Updated counts: HK 70, SG 34, UK 2; total records 245.

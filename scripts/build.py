@@ -19,7 +19,7 @@ def load():
         keys.add(key)
         assert HOST.fullmatch(r['domain']), f'Invalid host: {key}'
         assert r['match'] in ('DOMAIN', 'DOMAIN-SUFFIX')
-        assert r['region'] in ('HK', 'SG', 'SHARED')
+        assert r['region'] in ('HK', 'SG', 'UK', 'SHARED')
         assert r['status'] in ('included', 'candidate', 'ambiguous')
         assert r['source'].startswith('https://') and r['reviewed'] and r['bank']
         assert r['region'] != 'SHARED' or r['status'] != 'included'
@@ -34,7 +34,7 @@ def load():
     return rows
 
 def outputs(rows):
-    for region in ('HK', 'SG'):
+    for region in ('HK', 'SG', 'UK'):
         name = region.lower()
         entries = sorted(f'{r["match"]},{r["domain"]}' for r in rows if r['region']==region and r['status']=='included')
         yield ROOT / f'rules/{name}/main.yaml', '# Generated from data/domains.csv. Do not edit by hand.\n# Mihomo rule-provider: behavior: classical, format: yaml\npayload:\n'+''.join(f'  - {e}\n' for e in entries)

@@ -19,9 +19,9 @@ Research snapshot: 2026-12-03.
 
 | Status | Records |
 | --- | ---: |
-| Included rules | 63 |
-| Pending candidates | 56 |
-| Region-ambiguous records | 55 |
+| Included rules | 70 |
+| Pending candidates | 51 |
+| Region-ambiguous records | 54 |
 
 Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from both exports. Counts represent domain rules, not institutions.
 
@@ -29,7 +29,7 @@ Shared cross-region records are separately tracked in the [source database](../.
 
 All eight digital-bank brands have a primary regional namespace in the export. The 2026-12-03 expansion uses the HKMA complaint-contact directory updated 2026-12-01, the public register, official bank sites and additional community rule sets. Regional email-only evidence and global websites remain outside the export unless independently supported. Historical ownership is not present ownership: OCBC's old domain ocbcwhhk.com is excluded pending confirmation of transfer completion and legitimate use following WIPO case D2026-1448.
 
-A supplemental public registrant-index review adds three banking namespaces and records additional defensive or region-ambiguous names. See [research audit](audit.md) for sources, changes and limitations. This is not an exhaustive registry WHOIS reverse search or complete bank-app endpoint inventory.
+A supplemental public registrant-index review adds three banking namespaces and records additional defensive or region-ambiguous names. The UK BEA hostname is now classified separately. The broad hkbea-cyberbanking.com suffix has been withdrawn; specific regional endpoints replace it. Selected exact ZA asset hosts are included based on official bank references, not a claim of exclusive bank ownership. See [research audit](audit.md) for sources, changes and limitations. This is not an exhaustive registry WHOIS reverse search or complete bank-app endpoint inventory.
 
 ## Sources and maintenance
 

@@ -1,6 +1,8 @@
 # Generated from data/domains.csv.
+DOMAIN,ebanking2.ca-indosuez.sg
 DOMAIN,ibank.standardchartered.com.sg
 DOMAIN,internet.ocbc.com
+DOMAIN,singapore.ca-indosuez.com
 DOMAIN-SUFFIX,anext.com.sg
 DOMAIN-SUFFIX,cimb.com.sg
 DOMAIN-SUFFIX,cimbclicks.com.sg
@@ -10,6 +12,7 @@ DOMAIN-SUFFIX,dbs.sg
 DOMAIN-SUFFIX,dbsdigibank.sg
 DOMAIN-SUFFIX,glbank.com
 DOMAIN-SUFFIX,gxs.com.sg
+DOMAIN-SUFFIX,hkbea.com.sg
 DOMAIN-SUFFIX,hsbc.com.sg
 DOMAIN-SUFFIX,icbc.com.sg
 DOMAIN-SUFFIX,maribank.com.sg
