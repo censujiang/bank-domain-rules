@@ -2,7 +2,11 @@
 # Mihomo rule-provider: behavior: classical, format: yaml
 payload:
   - DOMAIN,alicdn.zaticdn.com
+  - DOMAIN,appguard.za.group
+  - DOMAIN,bankappgw.za.group
+  - DOMAIN,cdn.za.group
   - DOMAIN,cdn.zaticdn.com
+  - DOMAIN,eapi.preferences.prod.ap-east-1.vam-hk.cloud1.vv1865.com
   - DOMAIN,ebank.yuantabank.com.hk
   - DOMAIN,ebanking2.ca-indosuez.sg
   - DOMAIN,hk.ccb.com
@@ -11,6 +15,8 @@ payload:
   - DOMAIN,ibank.standardchartered.com.sg
   - DOMAIN,ibanking.cncbinternational.com
   - DOMAIN,internet.ocbc.com
+  - DOMAIN,messaging.prod.ap-east-1.vam-hk.cloud1.vv1865.com
+  - DOMAIN,openapi.cncbinternational.com
   - DOMAIN,payme.hsbc.com.hk
   - DOMAIN,sg.skyee360.com
   - DOMAIN,singapore.ca-indosuez.com
@@ -92,6 +98,7 @@ payload:
   - DOMAIN-SUFFIX,maybank2u.com.sg
   - DOMAIN-SUFFIX,mox.com
   - DOMAIN-SUFFIX,ncb.com.hk
+  - DOMAIN-SUFFIX,ncbinfo.com
   - DOMAIN-SUFFIX,nets.com.sg
   - DOMAIN-SUFFIX,ocbc.com.hk
   - DOMAIN-SUFFIX,ocbc.com.sg

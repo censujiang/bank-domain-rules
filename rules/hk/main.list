@@ -1,10 +1,16 @@
 # Generated from data/domains.csv.
 DOMAIN,alicdn.zaticdn.com
+DOMAIN,appguard.za.group
+DOMAIN,bankappgw.za.group
+DOMAIN,cdn.za.group
 DOMAIN,cdn.zaticdn.com
+DOMAIN,eapi.preferences.prod.ap-east-1.vam-hk.cloud1.vv1865.com
 DOMAIN,ebank.yuantabank.com.hk
 DOMAIN,hk.ccb.com
 DOMAIN,hongkong.ca-indosuez.com
 DOMAIN,ibanking.cncbinternational.com
+DOMAIN,messaging.prod.ap-east-1.vam-hk.cloud1.vv1865.com
+DOMAIN,openapi.cncbinternational.com
 DOMAIN,ww2.hkbea-cyberbanking.com
 DOMAIN,www-orig.cncbinternational.com
 DOMAIN,www.cncbinternational.com
@@ -57,6 +63,7 @@ DOMAIN-SUFFIX,livibank.com
 DOMAIN-SUFFIX,maybank.com.hk
 DOMAIN-SUFFIX,mox.com
 DOMAIN-SUFFIX,ncb.com.hk
+DOMAIN-SUFFIX,ncbinfo.com
 DOMAIN-SUFFIX,ocbc.com.hk
 DOMAIN-SUFFIX,ocbccr.com.hk
 DOMAIN-SUFFIX,paob.com.hk

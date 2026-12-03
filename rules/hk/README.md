@@ -22,10 +22,10 @@ Research snapshot: 2026-12-03.
 
 | Status | Records |
 | --- | ---: |
-| Main banking rules | 72 |
+| Main banking rules | 79 |
 | Supplemental other rules | 13 |
-| Pending candidates | 53 |
-| Region-ambiguous records | 55 |
+| Pending candidates | 62 |
+| Region-ambiguous records | 56 |
 
 Shared cross-region records are separately tracked in the [source database](../../data/domains.csv) and excluded from active exports. Counts represent domain rules, not institutions.
 
@@ -50,3 +50,7 @@ Modify the CSV and run `python3 scripts/build.py` from the repository root; do n
 ## Retail banking application coverage
 
 HSBC HK and Reward+ use the HSBC HK namespace; BoC Pay+ uses the already included BOCHK domain, while PayMe has an exact supplemental rule. CNCBI inMotion now has exact HK-preferred website and i-banking host entries. The wider CNCBI suffix remains unresolved because branches share the site. CCB Asia, NCB, BOCHK, ZA, EleBank, WeLab, Ant Bank and Ping An Digital Bank retain their existing main coverage. No app sessions or transactions were tested.
+
+## Retail bank focused review
+
+See [retail bank audit](retail-audit.md) for the eight-bank review, source links, added rules and remaining gaps. Exact HSBC and ZA app hosts have provisional evidence-based inclusion; no authenticated app testing has been performed.
