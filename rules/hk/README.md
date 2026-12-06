@@ -18,11 +18,11 @@ https://raw.githubusercontent.com/censujiang/bank-domain-rules/master/rules/hk/m
 
 ## Current coverage
 
-Research snapshot: 2026-12-03.
+Research snapshot: 2026-12-06.
 
 | Status | Records |
 | --- | ---: |
-| Main banking rules | 79 |
+| Main banking rules | 83 |
 | Supplemental other rules | 13 |
 | Pending candidates | 62 |
 | Region-ambiguous records | 56 |
@@ -49,7 +49,7 @@ Modify the CSV and run `python3 scripts/build.py` from the repository root; do n
 
 ## Retail banking application coverage
 
-HSBC HK and Reward+ use the HSBC HK namespace; BoC Pay+ uses the already included BOCHK domain, while PayMe has an exact supplemental rule. CNCBI inMotion now has exact HK-preferred website and i-banking host entries. The wider CNCBI suffix remains unresolved because branches share the site. CCB Asia, NCB, BOCHK, ZA, EleBank, WeLab, Ant Bank and Ping An Digital Bank retain their existing main coverage. No app sessions or transactions were tested.
+HSBC HK and Reward+ use the HSBC HK namespace; BoC Pay+ uses the already included BOCHK domain, while PayMe has an exact supplemental rule. CNCBI inMotion now has exact HK-preferred website and i-banking host entries. The 2026-12-06 update adds four exact first-party hosts observed during a Hong Kong inMotion session. The wider CNCBI suffix remains unresolved because branches share the site. CCB Asia, NCB, BOCHK, ZA, EleBank, WeLab, Ant Bank and Ping An Digital Bank retain their existing main coverage. The inMotion update used destination metadata and did not validate login or transactions.
 
 ## Retail bank focused review
 
