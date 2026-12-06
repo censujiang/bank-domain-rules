@@ -2,7 +2,7 @@
 
 Region-aware banking and supplementary financial-domain rule sets for Hong Kong (HK), Singapore (SG), the United Kingdom (UK) and Switzerland (CH), maintained for Mihomo / Clash-compatible clients.
 
-**Status: research snapshot (2026-12-06).** 164 unique included rule entries across four regions, including 21 supplemental payment and financial rules. Not an exhaustive directory or app traffic inventory.
+**Status: research snapshot (2026-12-06).** 167 unique included rule entries across four regions, including 21 supplemental payment and financial rules. Not an exhaustive directory or app traffic inventory.
 
 ## Scope
 
@@ -16,14 +16,14 @@ Region-aware banking and supplementary financial-domain rule sets for Hong Kong 
 
 | YAML | Text | Included rules |
 | --- | --- | ---: |
-| [hk/main.yaml](rules/hk/main.yaml) | [hk/main.list](rules/hk/main.list) | 105 |
+| [hk/main.yaml](rules/hk/main.yaml) | [hk/main.list](rules/hk/main.list) | 108 |
 | [hk/other.yaml](rules/hk/other.yaml) | [hk/other.list](rules/hk/other.list) | 13 |
 | [sg/main.yaml](rules/sg/main.yaml) | [sg/main.list](rules/sg/main.list) | 34 |
 | [sg/other.yaml](rules/sg/other.yaml) | [sg/other.list](rules/sg/other.list) | 8 |
 | [uk/main.yaml](rules/uk/main.yaml) | [uk/main.list](rules/uk/main.list) | 3 |
 | [ch/main.yaml](rules/ch/main.yaml) | [ch/main.list](rules/ch/main.list) | 1 |
 | [All-in-One regional bundle](rules/all/main.yaml) | — | 6 independent providers |
-| [Optional flat provider](rules/all/merged.yaml) | [Flat text](rules/all/merged.list) | 164 |
+| [Optional flat provider](rules/all/merged.yaml) | [Flat text](rules/all/merged.list) | 167 |
 
 ## All-in-One import
 

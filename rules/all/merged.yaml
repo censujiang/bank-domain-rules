@@ -35,8 +35,11 @@ payload:
   - DOMAIN,integrate-appgw.zajourney.com
   - DOMAIN,internet.ocbc.com
   - DOMAIN,maas.cncbinternational.com
+  - DOMAIN,mdap.mpaas.cn-hongkong.aliyuncs.com
   - DOMAIN,messaging.prod.ap-east-1.vam-hk.cloud1.vv1865.com
   - DOMAIN,mgs.cncbinternational.com
+  - DOMAIN,mgw.mpaas.cn-hongkong.aliyuncs.com
+  - DOMAIN,msync.mpaas.cn-hongkong.aliyuncs.com
   - DOMAIN,offlineapp.za.group
   - DOMAIN,openapi.cncbinternational.com
   - DOMAIN,payme.hsbc.com.hk
