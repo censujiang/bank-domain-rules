@@ -9,6 +9,8 @@ from collections import Counter
 ROOT = Path(__file__).resolve().parents[1]
 HOST = re.compile(r'(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$')
 
+SCOPED_WILDCARD = re.compile(r'\*([a-z0-9]+)\*\.(.+)')
+
 def load():
     with (ROOT / 'data/domains.csv').open(encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f))
@@ -17,8 +19,12 @@ def load():
         key = (r['region'], r['domain'])
         assert key not in keys, f'Duplicate: {key}'
         keys.add(key)
-        assert HOST.fullmatch(r['domain']), f'Invalid host: {key}'
-        assert r['match'] in ('DOMAIN', 'DOMAIN-SUFFIX')
+        assert r['match'] in ('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-WILDCARD')
+        if r['match'] == 'DOMAIN-WILDCARD':
+            pattern = SCOPED_WILDCARD.fullmatch(r['domain'])
+            assert pattern and HOST.fullmatch(pattern[2]), f'Invalid scoped wildcard: {key}'
+        else:
+            assert HOST.fullmatch(r['domain']), f'Invalid host: {key}'
         assert r['region'] in ('HK', 'SG', 'UK', 'CH', 'SHARED')
         assert r['category'] in ('main', 'other')
         assert r['category'] != 'other' or r['region'] in ('HK', 'SG')
@@ -27,9 +33,22 @@ def load():
         assert r['region'] != 'SHARED' or r['status'] != 'included'
     active = [r for r in rows if r['status'] == 'included']
     def overlaps(a, b):
+        if b['match'] == 'DOMAIN-WILDCARD':
+            a, b = b, a
         x,y = a['domain'],b['domain']
+        if a['match'] == 'DOMAIN-WILDCARD':
+            keyword, parent = SCOPED_WILDCARD.fullmatch(x).groups()
+            if b['match'] == 'DOMAIN':
+                return y.endswith('.' + parent) and keyword in y.removesuffix('.' + parent)
+            if b['match'] == 'DOMAIN-WILDCARD':
+                y = SCOPED_WILDCARD.fullmatch(y)[2]
+            return parent == y or parent.endswith('.' + y) or y.endswith('.' + parent)
         return x==y or (a['match']=='DOMAIN-SUFFIX' and y.endswith('.'+x)) or (b['match']=='DOMAIN-SUFFIX' and x.endswith('.'+y))
     def allowed(a,b):
+        # An observed exact host can coexist with its own institution's
+        # tenant wildcard in the same regional provider.
+        if a['match'] == 'DOMAIN-WILDCARD' and b['match'] == 'DOMAIN':
+            return all(a[key] == b[key] for key in ('region', 'bank', 'category'))
         # A bank's exact wallet host may appear in its own region's other
         # rules while the parent banking suffix is in main.
         return (a['region']==b['region'] and a['domain']!=b['domain']

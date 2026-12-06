@@ -2,7 +2,7 @@
 
 Region-aware banking and supplementary financial-domain rule sets for Hong Kong (HK), Singapore (SG), the United Kingdom (UK) and Switzerland (CH), maintained for Mihomo / Clash-compatible clients.
 
-**Status: research snapshot (2026-12-06).** 142 unique included rule entries across four regions, including 21 supplemental payment and financial rules. Not an exhaustive directory or app traffic inventory.
+**Status: research snapshot (2026-12-06).** 164 unique included rule entries across four regions, including 21 supplemental payment and financial rules. Not an exhaustive directory or app traffic inventory.
 
 ## Scope
 
@@ -16,14 +16,14 @@ Region-aware banking and supplementary financial-domain rule sets for Hong Kong 
 
 | YAML | Text | Included rules |
 | --- | --- | ---: |
-| [hk/main.yaml](rules/hk/main.yaml) | [hk/main.list](rules/hk/main.list) | 83 |
+| [hk/main.yaml](rules/hk/main.yaml) | [hk/main.list](rules/hk/main.list) | 105 |
 | [hk/other.yaml](rules/hk/other.yaml) | [hk/other.list](rules/hk/other.list) | 13 |
 | [sg/main.yaml](rules/sg/main.yaml) | [sg/main.list](rules/sg/main.list) | 34 |
 | [sg/other.yaml](rules/sg/other.yaml) | [sg/other.list](rules/sg/other.list) | 8 |
 | [uk/main.yaml](rules/uk/main.yaml) | [uk/main.list](rules/uk/main.list) | 3 |
 | [ch/main.yaml](rules/ch/main.yaml) | [ch/main.list](rules/ch/main.list) | 1 |
 | [All-in-One regional bundle](rules/all/main.yaml) | — | 6 independent providers |
-| [Optional flat provider](rules/all/merged.yaml) | [Flat text](rules/all/merged.list) | 142 |
+| [Optional flat provider](rules/all/merged.yaml) | [Flat text](rules/all/merged.list) | 164 |
 
 ## All-in-One import
 
@@ -45,9 +45,9 @@ Use rule mode. Place the banking rules ahead of broader country and global rules
 
 ## Evidence and verification
 
-The CSV is the source of truth. Each record has a region, institution (historical column name: bank), rule type, hostname, status, evidence type, source, review date, notes and category (main or other). A same-region exact payment host may intentionally overlap its parent bank suffix; cross-region overlap is prohibited. Some verified shared retail hosts have an explicit HK-preference assignment, not a guarantee of exclusive scope.
+The CSV is the source of truth. Each record has a region, institution (historical column name: bank), rule type, hostname, status, evidence type, source, review date, notes and category (main or other). A same-region exact payment host may intentionally overlap its parent bank suffix. An observed exact host can also overlap its institution's wildcard in the same provider. Cross-region overlap is prohibited. Some verified shared retail hosts have an explicit HK-preference assignment, not a guarantee of exclusive scope.
 
-- `included`: a regional banking namespace with official-site, regulator, official-link or public registrant-index evidence. Exact production-oriented app hosts may also be provisionally included with corroborating community and passive DNS evidence (`community_passive_dns`), or when authorized destination-only observations of a regional app identify exact hosts in the bank's official namespace (`official_site_observed`). This is an initial inclusion decision, not a guarantee of verified ownership or current app usage.
+- `included`: a regional banking namespace with official-site, regulator, official-link or public registrant-index evidence. Exact production-oriented app hosts may also be provisionally included with corroborating community and passive DNS evidence (`community_passive_dns`), or when authorized destination-only observations of a regional app identify exact hosts in the bank's official namespace (`official_site_observed`). Maintainer-reviewed exceptions based on destination observations use `maintainer_approved_observation` and record their scope in the source database. Inclusion describes a routing preference and does not guarantee ownership or availability.
 - `candidate`: community discovery, historical alias, or registration evidence with unresolved ownership, current use or regional scope. Not exported.
 - `ambiguous`: a shared/global hostname or other unresolved regional conflict. Not exported.
 
@@ -85,7 +85,7 @@ The following projects helped identify candidate domain names. This project inde
 1. Confirm the institution and its local licensing status against HKMA, MAS, FCA/PRA or FINMA as appropriate.
 2. Find official bank links and regional endpoints. Check public WHOIS/RDAP, registry status and registrant organization when available. Cross-check registration against official references; do not treat shared administrative or technical contact as ownership.
 3. Use publicly documented service names or sanitized destination-only observations from your own authorized traffic. Do not collect or submit credentials, cookies, account information, private/internal endpoints, or transaction payloads.
-4. Choose `DOMAIN` for an exact host or `DOMAIN-SUFFIX` only for a regional namespace with sufficient evidence. Avoid generic third-party services and cross-region collisions.
+4. Choose `DOMAIN` for an exact host or `DOMAIN-SUFFIX` for a regional namespace with sufficient evidence. Maintainer-approved tenant markers may use `DOMAIN-WILDCARD,*marker*.vendor.example`. This rule type requires a client that supports Mihomo's [domain wildcard syntax](https://wiki.metacubex.one/en/config/rules/#domain-wildcard). Avoid generic third-party services and cross-region collisions.
 5. Update `data/domains.csv` with sources, review date, evidence type and notes. Do not promote an unresolved candidate merely because it resolves.
 6. Generate and validate:
 

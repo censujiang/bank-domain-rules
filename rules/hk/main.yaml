@@ -1,21 +1,42 @@
 # Generated from data/domains.csv. Do not edit by hand.
 # Mihomo rule-provider: behavior: classical, format: yaml
 payload:
+  - DOMAIN,aim-abtesting-sdk.za.group
   - DOMAIN,alicdn.zaticdn.com
+  - DOMAIN,ams-account-paob.itigertech.com
+  - DOMAIN,ams-auth-paob.itigertech.com
+  - DOMAIN,ant-hkbank-linkd.cn-hongkong.log.aliyuncs.com
+  - DOMAIN,antbank-cdn.marmot-cloud.com
   - DOMAIN,api.cncbinternational.com
   - DOMAIN,appguard.za.group
+  - DOMAIN,appmon-prd.zajourney.com
+  - DOMAIN,assets.hk.antbankhk.com.cn
+  - DOMAIN,baas-auth-paob.itigertech.com
   - DOMAIN,bankappgw.za.group
+  - DOMAIN,bff-mobile-paob.itigertech.com
+  - DOMAIN,bochk01.etdsinfo.com
+  - DOMAIN,bochk02.etdsinfo.com
+  - DOMAIN,bochkapp01.etdsinfo.com
+  - DOMAIN,c-hsbc.lytics.io
   - DOMAIN,cdn.za.group
   - DOMAIN,cdn.zaticdn.com
   - DOMAIN,eapi.preferences.prod.ap-east-1.vam-hk.cloud1.vv1865.com
   - DOMAIN,ebank.yuantabank.com.hk
   - DOMAIN,hk.ccb.com
   - DOMAIN,hongkong.ca-indosuez.com
+  - DOMAIN,hq-paob.itigertech.com
+  - DOMAIN,hq-perm-paob.itigertech.com
+  - DOMAIN,hsbc.edge.sdk.awswaf.com
+  - DOMAIN,i18n.za.group
   - DOMAIN,ibanking.cncbinternational.com
+  - DOMAIN,integrate-appgw.zajourney.com
   - DOMAIN,maas.cncbinternational.com
   - DOMAIN,messaging.prod.ap-east-1.vam-hk.cloud1.vv1865.com
   - DOMAIN,mgs.cncbinternational.com
+  - DOMAIN,offlineapp.za.group
   - DOMAIN,openapi.cncbinternational.com
+  - DOMAIN,quote-live-paob.itigertech.com
+  - DOMAIN,wbs.za.group
   - DOMAIN,ww2.hkbea-cyberbanking.com
   - DOMAIN,www-orig.cncbinternational.com
   - DOMAIN,www.cncbinternational.com
@@ -84,3 +105,4 @@ payload:
   - DOMAIN-SUFFIX,ucobankhongkong.com
   - DOMAIN-SUFFIX,uob.com.hk
   - DOMAIN-SUFFIX,welab.bank
+  - DOMAIN-WILDCARD,*paob*.itigertech.com
